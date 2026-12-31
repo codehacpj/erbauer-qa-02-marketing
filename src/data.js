@@ -1,6 +1,6 @@
 export const SITE_META = {
-  title: "NovaCloud Pricing — Starter and Business Plans",
-  description: "Simple transparent pricing for NovaCloud Starter and Business plans.",
+  title: "NovaCloud Pricing — Starter, Team and Business Plans",
+  description: "Simple transparent pricing for NovaCloud Starter, Team and Business plans.",
 };
 
 export const PLANS = [
@@ -12,6 +12,15 @@ export const PLANS = [
     features: ["Up to 5 projects", "Email support", "Community templates"],
     cta: "Start free trial",
     href: "/signup?plan=starter",
+  },
+  {
+    id: "team",
+    name: "Team",
+    pricePerSeat: 49,
+    tagline: "For growing teams",
+    features: ["Unlimited projects", "Priority email support", "Shared workspaces", "Role permissions"],
+    cta: "Start free trial",
+    href: "/signup?plan=team",
   },
   {
     id: "business",
