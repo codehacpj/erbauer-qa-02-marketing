@@ -19,3 +19,26 @@ test("comparison table matches plan count", () => {
   const rows = html.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) || [];
   assert.equal(rows.length, PLANS.length);
 });
+
+test("plan ids are starter, team, business in order", () => {
+  assert.deepEqual(PLANS.map((p) => p.id), ["starter", "team", "business"]);
+});
+
+test("Team plan is $49 per seat with the expected features", () => {
+  const team = PLANS.find((p) => p.id === "team");
+  assert.ok(team, "Team plan missing");
+  assert.equal(team.pricePerSeat, 49);
+  assert.deepEqual(team.features, [
+    "Unlimited projects",
+    "Priority email support",
+    "Shared workspaces",
+    "Role permissions",
+  ]);
+});
+
+test("title and description mention Starter, Team and Business", () => {
+  for (const name of ["Starter", "Team", "Business"]) {
+    assert.ok(SITE_META.title.includes(name), `Title missing ${name}`);
+    assert.ok(SITE_META.description.includes(name), `Description missing ${name}`);
+  }
+});
