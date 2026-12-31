@@ -1,0 +1,10 @@
+{
+  "name": "qa-02-marketing-site",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node --test",
+    "lint": "node --check src/data.js && node --check src/render.js && node --check src/build.js"
+  }
+}
